@@ -1,0 +1,21 @@
+{
+  "name": "saudi-moj-real-estate-transactions",
+  "version": "1.0.0",
+  "description": "Dual-mode (Batch + Multi-Tenant MCP Server Actor) Saudi Ministry of Justice / REGA Open Data real estate transactions & 150-district valuation intelligence.",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/test_engine.js"
+  },
+  "dependencies": {
+    "@crawlee/impit-client": "^4.0.2",
+    "apify": "^4.0.0",
+    "crawlee": "^4.0.2"
+  },
+  "overrides": {
+    "@crawlee/core": "$crawlee",
+    "@crawlee/types": "$crawlee",
+    "@crawlee/utils": "$crawlee"
+  }
+}

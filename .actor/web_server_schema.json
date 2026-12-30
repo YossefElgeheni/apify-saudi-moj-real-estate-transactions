@@ -1,0 +1,14 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Saudi MOJ Real Estate Transactions & Valuation MCP API",
+    "version": "1.0.0",
+    "description": "Multi-tenant HTTP & MCP endpoint for Saudi district valuations, sold transaction searches, and asking-vs-sold comparisons."
+  },
+  "paths": {
+    "/health": { "get": { "summary": "Health Check", "responses": { "200": { "description": "Healthy" } } } },
+    "/v1/valuation": { "post": { "summary": "District Valuation Report", "responses": { "200": { "description": "Valuation JSON" } } } },
+    "/v1/compare": { "post": { "summary": "Compare Asking vs Sold Price", "responses": { "200": { "description": "Comparison JSON" } } } },
+    "/mcp": { "post": { "summary": "Streamable HTTP MCP Endpoint", "responses": { "200": { "description": "JSON-RPC 2.0" } } } }
+  }
+}

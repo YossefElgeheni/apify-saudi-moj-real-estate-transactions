@@ -1,0 +1,12 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Run Summary",
+  "collections": {
+    "runSummary": {
+      "title": "Run Summary",
+      "description": "Free fail-closed summary of real estate records fetched, filtered, and charged.",
+      "key": "RUN_SUMMARY",
+      "contentTypes": ["application/json"]
+    }
+  }
+}

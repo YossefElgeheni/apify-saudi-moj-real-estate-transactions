@@ -1,0 +1,22 @@
+name: CI & Daily Server Health Check
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: '0 6 * * *' }]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: npm ci
+      - run: npm test
+  health-ping:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - env: { APIFY_TOKEN: "${{ secrets.APIFY_TOKEN }}" }
+        run: |
+          if [ -z "$APIFY_TOKEN" ]; then exit 0; fi
+          curl --fail --silent -H "Authorization: Bearer $APIFY_TOKEN" "https://elgeheni--saudi-moj-real-estate-transactions.apify.actor/health"

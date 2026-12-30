@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Saudi MOJ Real Estate Transactions Output",
+  "description": "Normalized Saudi real estate records and free RUN_SUMMARY report.",
+  "properties": {
+    "overview": { "type": "string", "title": "Transactions Table", "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview" },
+    "dataset": { "type": "string", "title": "Full Dataset (JSON/CSV)", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "runSummary": { "type": "string", "title": "Run Summary (Free)", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY" }
+  }
+}

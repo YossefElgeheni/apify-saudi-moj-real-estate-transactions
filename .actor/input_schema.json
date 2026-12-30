@@ -1,0 +1,70 @@
+{
+  "title": "Saudi MOJ Real Estate Transactions Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "cities": {
+      "title": "Cities (Arabic or English)",
+      "type": "array",
+      "description": "Filter by Saudi city names (e.g. Riyadh, الرياض, Jeddah, جدة, Dammam, الدمام).",
+      "editor": "stringList",
+      "prefill": ["Riyadh"]
+    },
+    "districts": {
+      "title": "Districts (Arabic or English)",
+      "type": "array",
+      "description": "Optional filter by Saudi district names (e.g. Al Olaya, العليا, Al Yasmin, الياسمين).",
+      "editor": "stringList"
+    },
+    "propertyTypes": {
+      "title": "Property Types",
+      "type": "array",
+      "description": "Optional filter: land, villa, apartment, building, floor, commercial.",
+      "editor": "stringList"
+    },
+    "quarter": {
+      "title": "Quarter (e.g. 2026-Q3)",
+      "type": "string",
+      "description": "Optional quarter filter in YYYY-Q# format.",
+      "editor": "textfield"
+    },
+    "resourceUrls": {
+      "title": "Direct Open Data CSV/JSON URLs (Optional)",
+      "type": "array",
+      "description": "Optional public MOJ / REGA / open.data.gov.sa CSV or JSON resource URLs to parse directly.",
+      "editor": "stringList"
+    },
+    "minPriceSar": {
+      "title": "Min Price (SAR)",
+      "type": "number",
+      "description": "Minimum total transaction price in SAR.",
+      "minimum": 0
+    },
+    "maxPriceSar": {
+      "title": "Max Price (SAR)",
+      "type": "number",
+      "description": "Maximum total transaction price in SAR.",
+      "minimum": 0
+    },
+    "askingPriceSar": {
+      "title": "Asking Price (SAR) for Valuation Comparison",
+      "type": "number",
+      "description": "Optional asking price in SAR to compare against the district benchmark median price/sqm.",
+      "minimum": 0
+    },
+    "areaSqm": {
+      "title": "Area (sqm) for Valuation Comparison",
+      "type": "number",
+      "description": "Optional property area in square meters (used with askingPriceSar).",
+      "minimum": 1
+    },
+    "maxRecords": {
+      "title": "Max Records",
+      "type": "integer",
+      "description": "Maximum transaction records to emit (free users are capped at 25 records per run).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 5000
+    }
+  }
+}

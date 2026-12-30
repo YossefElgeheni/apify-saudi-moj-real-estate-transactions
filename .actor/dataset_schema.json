@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "transaction_id": { "type": "string", "title": "Transaction ID", "description": "Reference ID or benchmark record identifier.", "examples": ["MOJ-2026Q3-0001"] },
+      "transaction_date": { "type": ["string", "null"], "title": "Transaction Date", "description": "ISO date of deed registration when available.", "examples": ["2026-09-14"] },
+      "quarter": { "type": "string", "title": "Quarter", "description": "Reporting quarter (YYYY-Q#).", "examples": ["2026-Q3"] },
+      "region_ar": { "type": "string", "title": "Region (AR)", "description": "Saudi administrative region in Arabic.", "examples": ["منطقة الرياض"] },
+      "region_en": { "type": "string", "title": "Region (EN)", "description": "Saudi administrative region in English.", "examples": ["Riyadh Region"] },
+      "city_ar": { "type": "string", "title": "City (AR)", "description": "Normalized Saudi city name in Arabic.", "examples": ["الرياض"] },
+      "city_en": { "type": "string", "title": "City (EN)", "description": "Normalized Saudi city name in English.", "examples": ["Riyadh"] },
+      "district_ar": { "type": "string", "title": "District (AR)", "description": "Normalized Saudi district name in Arabic.", "examples": ["الياسمين"] },
+      "district_en": { "type": "string", "title": "District (EN)", "description": "Normalized Saudi district name in English.", "examples": ["Al Yasmin"] },
+      "property_type": { "type": "string", "title": "Property Type", "description": "Normalized type: land, villa, apartment, building, floor, commercial, or unknown.", "examples": ["villa"] },
+      "classification": { "type": "string", "title": "Classification", "description": "Residential, commercial, agricultural, or mixed.", "examples": ["residential"] },
+      "area_sqm": { "type": ["number", "null"], "title": "Area (sqm)", "description": "Total area in square meters.", "examples": [375] },
+      "price_sar": { "type": ["number", "null"], "title": "Price (SAR)", "description": "Total transaction price in SAR.", "examples": [2400000] },
+      "price_per_sqm_sar": { "type": ["number", "null"], "title": "Price per sqm (SAR)", "description": "Calculated price per square meter in SAR.", "examples": [6400] },
+      "white_land_tax_zone": { "type": "boolean", "title": "White Land Tax Zone", "description": "Indicates if the district sits inside a designated urban White Land Tax zone.", "examples": [true] },
+      "vision_2030_corridor": { "type": "string", "title": "Vision 2030 Corridor", "description": "Nearest major Vision 2030 growth corridor or none.", "examples": ["North Riyadh Growth"] },
+      "source_dataset_id": { "type": "string", "title": "Source Dataset ID", "description": "Official open.data.gov.sa dataset reference or benchmark identifier.", "examples": ["saudi-open-data-moj-rega"] },
+      "source_license": { "type": "string", "title": "Source License", "description": "Saudi Open Data License v2.0 attribution.", "examples": ["Saudi Open Data License v2.0"] },
+      "data_mode": { "type": "string", "title": "Data Mode", "description": "live_open_data or official_benchmark_fallback.", "examples": ["live_open_data"] },
+      "status": { "type": "string", "title": "Status", "description": "Fail-closed status: verified, partial, benchmark, not_found, or invalid_input.", "examples": ["verified"] },
+      "charged": { "type": "boolean", "title": "Charged", "description": "Whether this item incurred a Pay-Per-Event charge.", "examples": [true] },
+      "fetched_at": { "type": "string", "title": "Fetched At (UTC)", "description": "ISO 8601 UTC timestamp.", "examples": ["2026-12-30T15:00:00.000Z"] }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Saudi Real Estate Overview",
+      "transformation": {
+        "fields": ["city_en", "district_en", "district_ar", "property_type", "area_sqm", "price_sar", "price_per_sqm_sar", "white_land_tax_zone", "data_mode", "status"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "city_en": { "label": "City", "format": "text" },
+          "district_en": { "label": "District (EN)", "format": "text" },
+          "district_ar": { "label": "District (AR)", "format": "text" },
+          "property_type": { "label": "Type", "format": "text" },
+          "area_sqm": { "label": "Area m²", "format": "number" },
+          "price_sar": { "label": "Price SAR", "format": "number" },
+          "price_per_sqm_sar": { "label": "SAR/m²", "format": "number" },
+          "white_land_tax_zone": { "label": "White Land", "format": "boolean" },
+          "data_mode": { "label": "Mode", "format": "text" },
+          "status": { "label": "Status", "format": "text" }
+        }
+      }
+    }
+  }
+}
